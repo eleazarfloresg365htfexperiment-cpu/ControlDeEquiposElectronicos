@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlDeEquiposElectronicos.Views.EquiposPage"
+             BackgroundColor="#F3F3F3"
+             Title="Equipos">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="235"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Grid Grid.Column="0" BackgroundColor="#3929A3" Padding="18,18,18,24">
+            <VerticalStackLayout Spacing="18">
+
+                <Border Background="White"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 24"
+                        Padding="14"
+                        WidthRequest="110"
+                        HeightRequest="110"
+                        HorizontalOptions="Start">
+                    <Grid>
+                        <Label Text="CPC"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="#3929A3" />
+                    </Grid>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="⌂" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Inicio" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="#6A5AE0"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="🖥" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Equipos" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="🛠" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Mantenimiento" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="📄" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Reportes" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="📍" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Ubicaciones" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="🕘" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Historial" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="👥" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Usuarios" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Background="Transparent"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10,12"
+                        IsVisible="{Binding PuedeVerConfiguracion}">
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="⚙" FontSize="26" TextColor="White" WidthRequest="34"/>
+                        <Label Text="Configuración" FontSize="18" TextColor="White" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="28,22" Spacing="20">
+
+                <!-- Header -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="300" />
+                    </Grid.ColumnDefinitions>
+
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="Gestión de Equipos"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                        <Label Text="Administra la información de los equipos de la academia"
+                               FontSize="15"
+                               TextColor="#333333" />
+                    </VerticalStackLayout>
+
+                    <Border Grid.Column="1"
+                            Background="#F7F7F7"
+                            Stroke="#A8A8A8"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="14,10">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="👤"
+                                   FontSize="26"
+                                   VerticalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                <Label Text="{Binding Nickname}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="Black" />
+                                <Label Text="{Binding Rol}"
+                                       FontSize="13"
+                                       TextColor="#333333" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2"
+                                   Text="˅"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextColor="Black"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Tarjetas -->
+                <HorizontalStackLayout Spacing="18">
+
+                    <Border WidthRequest="180"
+                            HeightRequest="210"
+                            Background="#F8F8F8"
+                            Stroke="#B0B0B0"
+                            StrokeShape="RoundRectangle 24"
+                            Padding="16"
+                            IsVisible="{Binding PuedeRegistrarEquipo}">
+                        <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                            <Border Background="#5473F3"
+                                    Stroke="Transparent"
+                                    WidthRequest="86"
+                                    HeightRequest="86"
+                                    StrokeShape="RoundRectangle 22"
+                                    Padding="0"
+                                    HorizontalOptions="Center">
+                                <Label Text="+"
+                                       FontSize="38"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Registrar nuevo equipo"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Agregar un nuevo equipo al inventario"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="#444444"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border WidthRequest="180"
+                            HeightRequest="210"
+                            Background="#F8F8F8"
+                            Stroke="#B0B0B0"
+                            StrokeShape="RoundRectangle 24"
+                            Padding="16"
+                            IsVisible="{Binding PuedeEditarEquipo}">
+                        <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                            <Border Background="#58C98D"
+                                    Stroke="Transparent"
+                                    WidthRequest="86"
+                                    HeightRequest="86"
+                                    StrokeShape="RoundRectangle 22"
+                                    Padding="0"
+                                    HorizontalOptions="Center">
+                                <Label Text="✎"
+                                       FontSize="34"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Editar equipo"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Modificar la información de equipos registrados"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="#444444"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border WidthRequest="180"
+                            HeightRequest="210"
+                            Background="#F8F8F8"
+                            Stroke="#B0B0B0"
+                            StrokeShape="RoundRectangle 24"
+                            Padding="16"
+                            IsVisible="{Binding PuedeEliminarEquipo}">
+                        <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                            <Border Background="#FF3A3A"
+                                    Stroke="Transparent"
+                                    WidthRequest="86"
+                                    HeightRequest="86"
+                                    StrokeShape="RoundRectangle 22"
+                                    Padding="0"
+                                    HorizontalOptions="Center">
+                                <Label Text="🗑"
+                                       FontSize="32"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Eliminar / Desactivar"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Eliminar o desactivar registros"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="#444444"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border WidthRequest="180"
+                            HeightRequest="210"
+                            Background="#F8F8F8"
+                            Stroke="#B0B0B0"
+                            StrokeShape="RoundRectangle 24"
+                            Padding="16"
+                            IsVisible="{Binding PuedeAsignarUbicacion}">
+                        <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                            <Border Background="#8B55F7"
+                                    Stroke="Transparent"
+                                    WidthRequest="86"
+                                    HeightRequest="86"
+                                    StrokeShape="RoundRectangle 22"
+                                    Padding="0"
+                                    HorizontalOptions="Center">
+                                <Label Text="⌖"
+                                       FontSize="34"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Asignar ubicación"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Asignar o reasignar la ubicación del equipo"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="#444444"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border WidthRequest="180"
+                            HeightRequest="210"
+                            Background="#F8F8F8"
+                            Stroke="#B0B0B0"
+                            StrokeShape="RoundRectangle 24"
+                            Padding="16"
+                            IsVisible="{Binding PuedeVerHistorialEquipos}">
+                        <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                            <Border Background="#F0D555"
+                                    Stroke="Transparent"
+                                    WidthRequest="86"
+                                    HeightRequest="86"
+                                    StrokeShape="RoundRectangle 22"
+                                    Padding="0"
+                                    HorizontalOptions="Center">
+                                <Label Text="↺"
+                                       FontSize="34"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Historial de equipos"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+                            <Label Text="Ver historial de cambios y movimientos"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="#444444"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </HorizontalStackLayout>
+
+                <!-- Panel principal -->
+                <Border Background="#F8F8F8"
+                        Stroke="#B0B0B0"
+                        StrokeShape="RoundRectangle 28"
+                        Padding="22">
+                    <VerticalStackLayout Spacing="18">
+
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="330" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="Listado de equipos"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+
+                            <Button Grid.Column="1"
+                                    Text="+   Registrar nuevo equipo"
+                                    BackgroundColor="#5A78F6"
+                                    TextColor="White"
+                                    CornerRadius="24"
+                                    HeightRequest="54"
+                                    FontSize="16"
+                                    IsVisible="{Binding PuedeRegistrarEquipo}"/>
+                        </Grid>
+
+                        <HorizontalStackLayout Spacing="14">
+                            <Border WidthRequest="240"
+                                    Background="#FAFAFA"
+                                    Stroke="#B0B0B0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="10,6">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="⌕"
+                                           FontSize="24"
+                                           TextColor="#8A8A8A"
+                                           VerticalOptions="Center"/>
+                                    <Entry Placeholder="Buscar equipo..."
+                                           BackgroundColor="Transparent"
+                                           TextColor="Black"
+                                           PlaceholderColor="#9A9A9A"/>
+                                </HorizontalStackLayout>
+                            </Border>
+
+                            <Border WidthRequest="190"
+                                    Background="#FAFAFA"
+                                    Stroke="#B0B0B0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="14,12">
+                                <Label Text="Todos los tipos"
+                                       FontSize="14"
+                                       TextColor="#666666"/>
+                            </Border>
+
+                            <Border WidthRequest="230"
+                                    Background="#FAFAFA"
+                                    Stroke="#B0B0B0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="14,12">
+                                <Grid>
+                                    <Label Text="Todas las ubicaciones"
+                                           FontSize="14"
+                                           TextColor="#666666"/>
+                                    <Label Text="˅"
+                                           HorizontalOptions="End"
+                                           FontSize="18"
+                                           TextColor="#666666"/>
+                                </Grid>
+                            </Border>
+
+                            <Border WidthRequest="200"
+                                    Background="#FAFAFA"
+                                    Stroke="#B0B0B0"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="14,12">
+                                <Grid>
+                                    <Label Text="Todos los estados"
+                                           FontSize="14"
+                                           TextColor="#666666"/>
+                                    <Label Text="˅"
+                                           HorizontalOptions="End"
+                                           FontSize="18"
+                                           TextColor="#666666"/>
+                                </Grid>
+                            </Border>
+
+                            <Button Text="Filtros"
+                                    BackgroundColor="#EFEFEF"
+                                    TextColor="#666666"
+                                    BorderColor="#AFAFAF"
+                                    BorderWidth="1.5"
+                                    CornerRadius="16"
+                                    WidthRequest="150"
+                                    HeightRequest="52"/>
+                        </HorizontalStackLayout>
+
+                        <Grid RowSpacing="0"
+                              ColumnSpacing="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="48"/>
+                                <RowDefinition Height="62"/>
+                                <RowDefinition Height="62"/>
+                                <RowDefinition Height="62"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="210"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Row="0" Grid.Column="0" Stroke="#D0D0D0" Background="#E9E9E9">
+                                <Label Text="ID" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" Stroke="#D0D0D0" Background="#E9E9E9">
+                                <Label Text="Código" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" Stroke="#D0D0D0" Background="#E9E9E9">
+                                <Label Text="Tipo" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" Stroke="#D0D0D0" Background="#E9E9E9">
+                                <Label Text="Ubicación actual" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="4" Stroke="#D0D0D0" Background="#E9E9E9">
+                                <Label Text="Estado" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="5" Stroke="#D0D0D0" Background="#E9E9E9">
+                                <Label Text="Acciones" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" Stroke="#DADADA" Background="White">
+                                <Label Text="1" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" Stroke="#DADADA" Background="White">
+                                <Label Text="EQ-001" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" Stroke="#DADADA" Background="White">
+                                <Label Text="Proyector" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="3" Stroke="#DADADA" Background="White">
+                                <Label Text="Aula 101" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="4" Stroke="#DADADA" Background="White" Padding="20,10">
+                                <Border Background="#A7F0C3"
+                                        Stroke="#1DBA68"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="10,6">
+                                    <Label Text="Activo"
+                                           HorizontalOptions="Center"
+                                           TextColor="#159A56"/>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="5" Stroke="#DADADA" Background="White">
+                                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="✎" FontSize="18" TextColor="#6A5AE0"/>
+                                    </Border>
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="⌖" FontSize="18" TextColor="#8B55F7"/>
+                                    </Border>
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="⋮" FontSize="20" TextColor="#555555"/>
+                                    </Border>
+                                </HorizontalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.Column="0" Stroke="#DADADA" Background="White">
+                                <Label Text="2" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="1" Stroke="#DADADA" Background="White">
+                                <Label Text="EQ-002" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="2" Stroke="#DADADA" Background="White">
+                                <Label Text="Computadora" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="3" Stroke="#DADADA" Background="White">
+                                <Label Text="Laboratorio 2" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="4" Stroke="#DADADA" Background="White" Padding="10,10">
+                                <Border Background="#FFE9B6"
+                                        Stroke="#F0B53A"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="10,6">
+                                    <Label Text="En mantenimiento"
+                                           HorizontalOptions="Center"
+                                           TextColor="#D89A1F"/>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="5" Stroke="#DADADA" Background="White">
+                                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="✎" FontSize="18" TextColor="#6A5AE0"/>
+                                    </Border>
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="⌖" FontSize="18" TextColor="#8B55F7"/>
+                                    </Border>
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="⋮" FontSize="20" TextColor="#555555"/>
+                                    </Border>
+                                </HorizontalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="3" Grid.Column="0" Stroke="#DADADA" Background="White">
+                                <Label Text="3" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="1" Stroke="#DADADA" Background="White">
+                                <Label Text="EQ-003" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="2" Stroke="#DADADA" Background="White">
+                                <Label Text="Impresora" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="3" Stroke="#DADADA" Background="White">
+                                <Label Text="Secretaría" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="4" Stroke="#DADADA" Background="White" Padding="25,10">
+                                <Border Background="#ECECEC"
+                                        Stroke="#9E9E9E"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="10,6">
+                                    <Label Text="Inactivo"
+                                           HorizontalOptions="Center"
+                                           TextColor="#7C7C7C"/>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="5" Stroke="#DADADA" Background="White">
+                                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="✎" FontSize="18" TextColor="#6A5AE0"/>
+                                    </Border>
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="⌖" FontSize="18" TextColor="#8B55F7"/>
+                                    </Border>
+                                    <Border Background="#EFEFEF" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="8">
+                                        <Label Text="⋮" FontSize="20" TextColor="#555555"/>
+                                    </Border>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
